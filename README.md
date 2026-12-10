@@ -9,7 +9,7 @@ This project is built to be demoable on a laptop and easy to walk through in a J
 ```
 ai-it-helpdesk/
 ├── docker-compose.yml          MySQL 8 + ChromaDB
-├── .env.example                Optional OpenAI key
+├── .env.example                Groq LLM key; optional OpenAI embedding key
 ├── backend/                    Spring Boot 3.4, Java 17, JWT, RAG
 ├── frontend/                   React 18, Vite, Axios, React Router
 └── README.md                   This architecture guide
@@ -62,7 +62,7 @@ npm run dev
 
 UI: http://localhost:5173 (Vite proxies `/api` to port 8080)
 
-Optional: copy `.env.example` and set `OPENAI_API_KEY` before starting the backend. Without a key, the app still runs using **feature-hash embeddings** and a **grounded extractive answer**. With a key, it uses OpenAI embeddings + `gpt-4o-mini` JSON answers.
+Set `GROQ_API_KEY` in the backend process environment to enable Groq-generated JSON answers. The configured chat model is `llama-3.3-70b-versatile`. Optionally set `OPENAI_API_KEY` if you want OpenAI embeddings; without it, the existing **feature-hash embeddings** are used. If Groq is not configured or a Groq request fails, the app uses its **grounded extractive answer** fallback.
 
 ### Interview demo script
 
@@ -101,7 +101,7 @@ flowchart LR
   React -->|JWT + REST| API[Spring Boot]
   API --> MySQL[(MySQL)]
   API --> Chroma[(ChromaDB)]
-  API --> LLM[OpenAI-compatible LLM]
+  API --> LLM[Groq chat completions]
   API --> Embed[Embeddings]
 ```
 
@@ -168,7 +168,7 @@ Authorization is role-based: `/api/admin/**` needs `ROLE_ADMIN`, `/api/staff/**`
    About 900 characters with 150 overlap, preferably on sentence boundaries. Small chunks retrieve more precisely; overlap keeps a sentence from being split awkwardly.
 
 3. **Embed**  
-   If `OPENAI_API_KEY` is set: `text-embedding-3-small`.  
+   If `OPENAI_API_KEY` is set: OpenAI `text-embedding-3-small`.
    Else: **feature hashing** into 384 dimensions (same words → same buckets). Good enough for a local demo and easy to explain.
 
 4. **Store**  
@@ -180,7 +180,7 @@ Authorization is role-based: `/api/admin/**` needs `ROLE_ADMIN`, `/api/staff/**`
    Embed the question → Chroma `query` top 5. If Chroma is down, score all MySQL chunks with cosine + word overlap.
 
 6. **Ground the LLM**  
-   System prompt: answer **only** from context; if missing, `sufficientKnowledge=false`.  
+   Groq generates JSON using the existing system prompt and retrieved context; it must answer **only** from that context. If Groq is not configured or the request fails, the grounded extractive fallback is used.
    Similarity below `app.rag.min-similarity` (0.32) also forces escalation.
 
 7. **Escalate**  

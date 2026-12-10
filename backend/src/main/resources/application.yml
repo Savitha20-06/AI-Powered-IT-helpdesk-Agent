@@ -40,10 +40,14 @@ app:
     url: ${CHROMA_URL:http://localhost:8000}
     collection: enterprise_it_kb
 
+  groq:
+    api-key: ${GROQ_API_KEY:}
+    base-url: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}
+    chat-model: ${GROQ_CHAT_MODEL:llama-3.3-70b-versatile}
+
   openai:
     api-key: ${OPENAI_API_KEY:}
     base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
-    chat-model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
     embedding-model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
 
   rag:

@@ -8,6 +8,7 @@ public class AppProperties {
     private final Jwt jwt = new Jwt();
     private final Cors cors = new Cors();
     private final Chroma chroma = new Chroma();
+    private final Groq groq = new Groq();
     private final OpenAi openai = new OpenAi();
     private final Rag rag = new Rag();
     private final Storage storage = new Storage();
@@ -15,6 +16,7 @@ public class AppProperties {
     public Jwt getJwt() { return jwt; }
     public Cors getCors() { return cors; }
     public Chroma getChroma() { return chroma; }
+    public Groq getGroq() { return groq; }
     public OpenAi getOpenai() { return openai; }
     public Rag getRag() { return rag; }
     public Storage getStorage() { return storage; }
@@ -43,17 +45,29 @@ public class AppProperties {
         public void setCollection(String collection) { this.collection = collection; }
     }
 
-    public static class OpenAi {
+    public static class Groq {
         private String apiKey;
         private String baseUrl;
         private String chatModel;
-        private String embeddingModel;
         public String getApiKey() { return apiKey; }
         public void setApiKey(String apiKey) { this.apiKey = apiKey; }
         public String getBaseUrl() { return baseUrl; }
         public void setBaseUrl(String baseUrl) { this.baseUrl = baseUrl; }
         public String getChatModel() { return chatModel; }
         public void setChatModel(String chatModel) { this.chatModel = chatModel; }
+        public boolean isConfigured() {
+            return apiKey != null && !apiKey.isBlank();
+        }
+    }
+
+    public static class OpenAi {
+        private String apiKey;
+        private String baseUrl;
+        private String embeddingModel;
+        public String getApiKey() { return apiKey; }
+        public void setApiKey(String apiKey) { this.apiKey = apiKey; }
+        public String getBaseUrl() { return baseUrl; }
+        public void setBaseUrl(String baseUrl) { this.baseUrl = baseUrl; }
         public String getEmbeddingModel() { return embeddingModel; }
         public void setEmbeddingModel(String embeddingModel) { this.embeddingModel = embeddingModel; }
         public boolean isConfigured() {
