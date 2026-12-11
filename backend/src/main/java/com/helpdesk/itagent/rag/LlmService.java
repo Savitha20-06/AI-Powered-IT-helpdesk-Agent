@@ -81,7 +81,9 @@ public class LlmService {
                 );
             }
         } else {
-            log.warn("Groq is not configured. Using grounded fallback.");
+            log.warn(
+                    "GROQ_API_KEY is missing. Add it to backend/.env or set it in the environment; using grounded fallback."
+            );
         }
 
         return groundedFallback(question, chunks, sufficientKnowledge);
@@ -198,14 +200,14 @@ public class LlmService {
             );
         }
 
-        log.info("Groq generated a response successfully.");
-
-        return parseDecision(
+        AiDecision decision = parseDecision(
                 content,
                 sufficientKnowledge,
                 question,
                 chunks
         );
+        log.info("Groq generated and parsed a response successfully.");
+        return decision;
     }
 
     private AiDecision parseDecision(

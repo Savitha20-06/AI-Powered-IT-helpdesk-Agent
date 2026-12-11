@@ -25,7 +25,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 class LlmServiceTest {
 
     private static final String GROQ_URL = "https://api.groq.com/openai/v1";
-    private static final String MODEL = "llama-3.3-70b-versatile";
+    private static final String MODEL = "openai/gpt-oss-120b";
 
     @Test
     void sendsExistingJsonPromptToGroqAndParsesTheResponse() throws Exception {

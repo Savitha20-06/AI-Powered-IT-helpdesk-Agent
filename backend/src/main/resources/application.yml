@@ -28,6 +28,9 @@ spring:
           time_zone: UTC
     open-in-view: false
 
+groq:
+  api-key: ${GROQ_API_KEY:}
+
 app:
   jwt:
     secret: ${JWT_SECRET:}
@@ -41,9 +44,9 @@ app:
     collection: enterprise_it_kb
 
   groq:
-    api-key: ${GROQ_API_KEY:}
+    api-key: ${groq.api-key:}
     base-url: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}
-    chat-model: ${GROQ_CHAT_MODEL:llama-3.3-70b-versatile}
+    chat-model: ${GROQ_CHAT_MODEL:openai/gpt-oss-120b}
 
   openai:
     api-key: ${OPENAI_API_KEY:}
